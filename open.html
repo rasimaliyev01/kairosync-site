@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Open in KairoSync</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<main class="center">
+<span class="logo big">kairosync</span>
+<h1 id="title">Opening KairoSync…</h1>
+<p class="muted">If nothing happens, install the app and open this link again.<br />Heç nə baş vermirsə, tətbiqi quraşdırıb linki yenidən açın.</p>
+<p class="stores">
+  <a class="btn" id="open" href="#">Open in the app · Tətbiqdə aç</a>
+</p>
+<p class="stores">
+  <a class="btn" href="https://apps.apple.com/app/id6839719090">App Store</a>
+  <a class="btn" href="https://play.google.com/store/apps/details?id=com.kairosync.app">Google Play</a>
+</p>
+</main>
+<script>
+  // Links look like open.html#join/CODE, #event/ID or #u/USERNAME.
+  var path = (location.hash || '').replace(/^#\/?/, '');
+  var ok = /^(join|event|u)\/[0-9A-Za-z_.-]{3,64}$/.test(path);
+  var target = ok ? 'kairosync://' + path : 'kairosync://';
+  document.getElementById('open').setAttribute('href', target);
+  if (ok) setTimeout(function () { location.href = target; }, 150);
+</script>
+</body>
+</html>
